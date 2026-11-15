@@ -3,7 +3,7 @@ import { BuiltFacts, RealJobs, SiteFooter, SiteHeader } from "@/components/marke
 
 export const metadata: Metadata = { title: "How it's built" };
 
-/** What used to crowd the landing: the figures and their sources, both real jobs, and how "6 of 20" was counted. */
+/** What used to crowd the landing: the figures and their sources, the real job and the sample job, and how "6 of 20" was counted. */
 export default function BuiltPage() {
   return (
     <>

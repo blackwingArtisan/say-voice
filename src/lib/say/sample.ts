@@ -1,6 +1,6 @@
 /**
  * The "Try a sample job": a real ElevenLabs Scribe v2 transcript of a computer voice with road
- * noise, and the real Sonnet extraction of it (TK-43 fresh-2, job09, noisy, frozen prompt). The
+ * noise, and the real Sonnet extraction of it (a noisy held-out clip, frozen prompt). The
  * speaker said "fifty", speech heard "fifteen", and the extraction flagged it. That is the exact
  * trap the confirm screen exists to catch. The customer's name in it is changed from the one the
  * clip says; names never come from speech anyway. The clip itself stays out of this repo: macOS system

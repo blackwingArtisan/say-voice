@@ -1,6 +1,6 @@
 /**
  * The extraction step. InvoiceSchema, SYSTEM, the user prompt wording, model and maxTokens are
- * FROZEN from spikes/invoice/stt/beefed/extract.ts and tested on sealed sets (TK-43). Changing
+ * FROZEN from the speech-to-text experiments and tested on sealed sets. Changing
  * any of them voids those results, so a unit test pins the prompt's sha256 (e22c8bb0...).
  * `customer` and `total` stay in the schema because the prompt was tested with them, but neither
  * reaches an invoice: names come from the picker, totals from code. The heard name is only shown.

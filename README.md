@@ -26,13 +26,13 @@
 
 ![The confirm screen](docs/screenshot.png)
 
-## Real jobs
+## A real job and a sample job
 
-Two jobs said out loud by the people who did them, read by ElevenLabs Scribe and Claude Sonnet, and sent as PayPal sandbox invoices on 7 Nov 2026. Customer names on the invoices are made up. Time from stop-record to sent wasn't measured, so it isn't claimed.
+The roofer's job is a real job, said out loud by the roofer who did it. The dryer job is a made-up sample job. Both were read by ElevenLabs Scribe and Claude Sonnet and sent as PayPal sandbox invoices on 7 Nov 2026. The roofer's invoice was later re-sent through the sandbox: the image above shows that re-sent invoice, #0207, issued 8 Nov 2026. Customer and trade names on the invoices are made up. Time from stop-record to sent wasn't measured, so it isn't claimed.
 
-| | Roofer: roof leak repair | Appliance tech: dryer repair |
+| | Real job. Roofer: roof leak repair | Sample job. Appliance tech: dryer repair |
 |---|---|---|
-| **Sent** | $600.00, PayPal sandbox invoice #0134 | $472.03, PayPal sandbox invoice #0135 |
+| **Sent** | $600.00, PayPal sandbox invoice #0134, re-sent as #0207 on 8 Nov (shown above) | $472.03, PayPal sandbox invoice #0135 |
 | **Lines right first time** | 2 of 2: Labor $400.00 flat, Material $200.00 | 2 of 2: the part $329.00 taxed, labor 2 h at $60.00 |
 | **Checked before it went out** | Whether $400 was for the job or by the hour, since three and a half hours was said too (by the hour, the total would have been $1,600). The $200 material was one lump sum, not itemized. | Tax was said with no rate; speech spelled Iowa with a lowercase L ("lowa"), and it still found Iowa's rates from the state tables (7% was picked). The street address came through split by speech and was read back joined. The unnamed part was listed as "Dryer part" with a note to check. |
 
@@ -64,7 +64,7 @@ The **Prices** page is the price book: demo items, then the trade's past PayPal 
 
 If the app can't read a recording yet, you keep it. A refused upload, a lost signal or an empty AI or speech balance leaves the take in your browser with a clear message and **Try again**, even after a reload. Speech that was already heard isn't paid for twice. A recording with no words in it asks for a new one.
 
-No mic? **Try a sample job** runs a real recorded job through the same screens, including a spoken price far from the trade's usual, to catch.
+No mic? **Try a sample job** runs a recorded sample job (a computer voice with road noise) through the same screens, including a spoken price far from the trade's usual, to catch.
 
 The trade's screens carry no developer chrome. Which PayPal (sandbox or mock), which models and today's AI spend sit behind one small **For judges** disclosure (the sidebar, or the phone's menu); the PayPal calls with their debug ids are under **Details** on each job and on **Activity**.
 
@@ -82,7 +82,7 @@ A second Claude call (Haiku 5.5, its own prompt and mock fixture) writes these a
 - A word you didn't say is flagged on the confirm screen, so a made-up part or piece of work gets a look before it goes. Plurals, tenses and one-letter slips count as said. Words you type yourself are never flagged.
 - A date goes on only when the words for it are in what you said.
 
-The prompt is tuned on 12 made-up jobs from other trades, written by someone who hadn't seen it (`tests/dev/`): `AI_MODE=live npx tsx scripts/description-dev.ts` runs the real extraction and description step on each and scores whether every part and step named lands on its own line, with no unflagged made-up words. The two real jobs in `tests/heldout/` are only ever run once, at the end, never tuned on.
+The prompt is tuned on 12 made-up jobs from other trades, written by someone who hadn't seen it (`tests/dev/`): `AI_MODE=live npx tsx scripts/description-dev.ts` runs the real extraction and description step on each and scores whether every part and step named lands on its own line, with no unflagged made-up words. The two held-out jobs in `tests/heldout/` (the roofer's real job and the sample dryer job) are only ever run once, at the end, never tuned on.
 
 Everything is editable on the confirm screen, at phone size too. A generic line (Labor, Materials, Parts, Service call, Fee, Misc, Other and the like) with no description holds the send, and no tap waves it through: write a few words and it clears.
 

@@ -6,7 +6,7 @@
  * from PayPal; the reminder agent's note refused by code, in one readable beat; the customer paying on PayPal's page; Paid;
  * Activity; day one, with no PayPal history; and who it's for, with the URL. Every narrated beat stays at least 4 s on screen,
  * PayPal's guest checkout takes 4 s or less of the cut, and every voiceover line starts at its frame (the first at 0 s) and
- * fits its room at 15 characters a second. DEMO_VOICE=take.wav swaps the computer voice for the owner's clip, nothing else.
+ * fits its room at 15 characters a second. DEMO_VOICE=take.wav swaps the computer voice for a recorded voice clip, nothing else.
  * Small chips name the PayPal calls behind each scene.
  *
  * It reads the modes from /api/kit/status and says on screen when a part isn't live, so a mock
@@ -115,7 +115,7 @@ test("demo", async ({ browser }) => {
     timeline.holds[label] = at() - from;
     console.log(`[demo] ${label} held ${((at() - from) / 1000).toFixed(1)}s`);
   };
-  /** V.md's voiceover, one line per shot, at raw time; written as videos/voiceover.json in edited seconds at the end. */
+  /** The voiceover script, one line per shot, at raw time; written as videos/voiceover.json in edited seconds at the end. */
   const narration: { shot: number; rawMs: number; text: string }[] = [];
   const narrate = (shot: number, text: string) => narration.push({ shot, rawMs: at(), text });
   const clock = new DemoClock(200); // raw time, before the cuts
@@ -269,7 +269,7 @@ test("demo", async ({ browser }) => {
   await prompt.getByTestId("approve-button").click();
   await cut(expect(phone.getByTestId("result")).toBeVisible({ timeout: 60_000 }).then(() => expect(phone.getByText("Approved", { exact: true })).toBeHidden({ timeout: 15_000 })));
   const sentJob = (await (await page.request.get(`/api/jobs/${new URL(phone.url()).pathname.split("/").pop()}`)).json()) as { invoice: { id: string; number: string; status: string; totalCents: number }; lines: unknown[] };
-  // For the main session to re-read from PayPal.
+  // Logged so the invoice can be re-read from PayPal afterwards.
   console.log(`[demo] sent invoice ${sentJob.invoice.id} number ${sentJob.invoice.number} ${sentJob.invoice.status} $${(sentJob.invoice.totalCents / 100).toFixed(2)}, ${sentJob.lines.length} lines (PayPal ${status.paypal.mode})`);
   narrate(9, sandbox ? "PayPal's Agent Toolkit created and sent it." : "Created and sent.");
   if (sandbox) await apiChips(page, ["Agent Toolkit", "create_invoice", "send_invoice"]);

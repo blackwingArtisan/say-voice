@@ -1,7 +1,7 @@
 /**
  * Chromium's fake microphone, playing one computer-voice clip through the app's real capture path.
- * The clip is not in this repo: macOS speech voices can't be redistributed, so it comes from the
- * spike folder or E2E_MIC_CLIP, and the mic test skips with a reason when it's absent.
+ * The clip is not in this repo: macOS speech voices can't be redistributed, so it comes from a
+ * local clip outside the repo or E2E_MIC_CLIP, and the mic test skips with a reason when it's absent.
  */
 import fs from "node:fs";
 import path from "node:path";

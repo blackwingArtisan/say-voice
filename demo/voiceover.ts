@@ -1,8 +1,8 @@
 /**
  * The narration for the demo, written by demo.spec.ts as videos/voiceover.json next to the take:
- * [{ shot, at, text }], `at` in seconds of the EDITED video (after the waits are cut). The main
- * session lays ElevenLabs narration from it (round4/scripts/narrate.mjs). Lines are V.md's SV
- * voiceover, trimmed to fit, with every amount and count read from the screen in the take.
+ * [{ shot, at, text }], `at` in seconds of the EDITED video (after the waits are cut). ElevenLabs
+ * narration is laid from it by a separate step. Lines are the demo's voiceover script, trimmed to
+ * fit, with every amount and count read from the screen in the take.
  */
 import { cutBefore } from "../scripts/demo-finish";
 

@@ -308,7 +308,7 @@ export function NewJob() {
             <CardBody className="flex flex-wrap items-center justify-between gap-3">
               <div>
                 <p className="text-sm font-semibold text-zinc-900">No mic handy?</p>
-                <p className="text-sm text-zinc-500">Run a real recorded job through the whole flow.</p>
+                <p className="text-sm text-zinc-500">Run a recorded sample job through the whole flow.</p>
               </div>
               <Button variant="secondary" icon={<Sparkles className="size-4" />} disabled={working || waitLeft > 0} onClick={() => void trySample()} data-testid="try-sample">
                 {waitLeft > 0 ? `Try again in ${waitLeft}s` : "Try a sample job"}

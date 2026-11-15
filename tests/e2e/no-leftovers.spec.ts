@@ -31,7 +31,7 @@ test("the landing is the hero, the live catch, three steps and one real job; the
   await expect(page.getByTestId("how-step")).toHaveCount(3);
   await expect(page.getByTestId("proof-card-total")).toHaveText("$600.00");
   await expect(page.getByTestId("hero-preview")).toBeVisible();
-  // Nothing else: the stats, the comparison, the second job and the method moved to /built.
+  // Nothing else: the stats, the comparison, the sample job and the method moved to /built.
   for (const moved of ["hero-facts", "hero-who", "hero-why-not", "hero-proof", "real-jobs", "method"]) await expect(page.getByTestId(moved)).toHaveCount(0);
   await expect(page.locator("main")).not.toContainText("58%");
   await expect(page.locator("main > *")).toHaveCount(3);
@@ -112,7 +112,7 @@ test("the public status says which modes are on, and carries no buyer address", 
 test("real jobs: only what the proof shows, with no quotes and no real names", async ({ page }) => {
   await page.goto("/built");
   const block = page.getByTestId("real-jobs");
-  await expect(block.getByRole("heading", { name: "Real jobs" })).toBeVisible();
+  await expect(block.getByRole("heading", { name: "A real job and a sample job" })).toBeVisible();
   const jobs = block.getByTestId("real-job");
   await expect(jobs).toHaveCount(2);
   await expect(jobs.nth(0).getByTestId("real-job-total")).toHaveText("$600.00");

@@ -2,7 +2,7 @@ import { Hero, HowItWorks, ProofCard, SiteFooter, SiteHeader } from "@/component
 
 /**
  * Product first: the hero with the live catch beside it, three steps, and one real job. The figures, the
- * comparison, the second job and the method are on /built ("How it's built").
+ * comparison, the sample job and the method are on /built ("How it's built").
  */
 export default function LandingPage() {
   return (

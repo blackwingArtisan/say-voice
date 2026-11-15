@@ -26,8 +26,8 @@ export const appConfig = {
   landing: {
     eyebrow: "For one-person trades who bill from the van: plumbers, roofers, appliance techs",
     /**
-     * The lead is billing accuracy: the trades' distrust of AI, from round4/research/say-voice.md,
-     * section 2, pain point 4 (ServiceTitan 2026, via PHCP Pros, n>1,000; the method isn't described,
+     * The lead is billing accuracy: the trades' distrust of AI, from our market research
+     * (ServiceTitan 2026, via PHCP Pros, n>1,000; the method isn't described,
      * and ServiceTitan sells AI to the trades). The statement above it is ours, not a statistic.
      */
     lead: {
@@ -71,19 +71,20 @@ export const appConfig = {
       ],
     },
     /**
-     * Real jobs: only what the saved proof shows (the confirm screens and the customers' PayPal pages
-     * from the live-AI runs on 2026-11-07). No quotes, no real names, no addresses. Time from
+     * The roofer's real job and the made-up dryer sample job: only what the saved proof shows (the
+     * confirm screens and the customers' PayPal pages from the live-AI runs on 2026-11-07, and the
+     * roofer's invoice re-sent on 2026-11-08). No quotes, no real names, no addresses. Time from
      * stop-record to sent wasn't measured, so it isn't claimed.
      */
     realJobs: {
-      title: "Real jobs",
-      intro: "Two jobs said out loud by the people who did them, read by ElevenLabs Scribe and Claude Sonnet, sent as PayPal sandbox invoices on 7 Nov 2026. Customer names on the invoices are made up.",
+      title: "A real job and a sample job",
+      intro: "The roofer's job is real, said out loud by the roofer who did it. The dryer job is a made-up sample. Both were read by ElevenLabs Scribe and Claude Sonnet and sent as PayPal sandbox invoices on 7 Nov 2026. Customer names on the invoices are made up.",
       jobs: [
         {
           trade: "Roofer",
           job: "Roof leak repair, valley replacement",
           total: "$600.00",
-          invoice: "PayPal sandbox invoice #0134",
+          invoice: "PayPal sandbox invoice #0134, re-sent as #0207 on 8 Nov 2026",
           lines: "2 of 2 lines right first time: Labor $400.00 flat, Material $200.00.",
           caught: [
             "Asked whether $400 was for the job or by the hour, since three and a half hours was said too. By the hour, the total would have been $1,600.",
@@ -91,7 +92,7 @@ export const appConfig = {
           ],
         },
         {
-          trade: "Appliance tech",
+          trade: "Appliance tech (sample job)",
           job: "Dryer repair: new part and two hours' labor",
           total: "$472.03",
           invoice: "PayPal sandbox invoice #0135",
@@ -105,7 +106,7 @@ export const appConfig = {
       ],
     },
     /**
-     * Late payment, from round4/research/say-voice.md, section 2 (pain points 1 and 2). It is what the
+     * Late payment, from our market research (the two late-payment findings). It is what the
      * reminders answer, so it sits under them on a sent job, not at the top of the page.
      */
     latePayment: [

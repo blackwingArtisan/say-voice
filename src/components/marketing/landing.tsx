@@ -146,7 +146,7 @@ export function ProofCard() {
           </p>
           <p className="mt-3 hidden text-[15px] leading-relaxed text-zinc-600 sm:block">{roofer.caught[0]}</p>
           <Link href="/built" className="mt-6 inline-flex items-center gap-1.5 text-[15px] font-semibold text-brand-700 underline-offset-2 hover:underline" data-testid="built-link">
-            How it&apos;s built: the second job, the test method and the sources <ArrowRight className="size-4 shrink-0" />
+            How it&apos;s built: the sample job, the test method and the sources <ArrowRight className="size-4 shrink-0" />
           </Link>
         </div>
         {/* On a phone the invoice folds to a row. */}
@@ -228,7 +228,7 @@ export function BuiltFacts() {
   );
 }
 
-/** Real jobs: what the saved proof shows, nothing more. */
+/** The real roofer's job and the dryer sample job: what the saved proof shows, nothing more. */
 export function RealJobs() {
   const r = appConfig.landing.realJobs;
   return (

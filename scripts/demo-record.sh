@@ -19,7 +19,7 @@ if [ -z "$VOICE" ]; then
   VOICE="$OUT/voice-placeholder.aiff"
   export DEMO_VOICE_PLACEHOLDER=1 DEMO_VOICE_TEXT="$PLACEHOLDER_TEXT"
 elif [ -z "${DEMO_VOICE_TEXT:-}" ]; then
-  # The owner's clip reads the script, so its words are the subtitles unless DEMO_VOICE_TEXT says otherwise.
+  # A recorded voice clip reads the script, so its words are the subtitles unless DEMO_VOICE_TEXT says otherwise.
   echo "[demo] DEMO_VOICE_TEXT isn't set: subtitling the clip with the script's words. Set it if the clip says anything else."
   export DEMO_VOICE_TEXT="$PLACEHOLDER_TEXT"
 fi
@@ -30,4 +30,4 @@ echo "[demo] voice: $VOICE (${SECONDS_LONG}s)"
 rm -rf "$OUT/raw" "$OUT/timeline.json"
 DEMO_VOICE_WAV="$PWD/$OUT/voice.wav" DEMO_VOICE_SECONDS="$SECONDS_LONG" npx playwright test -c playwright.demo.config.ts
 npx tsx scripts/demo-finish.ts "$OUT/voice.wav"
-echo "[demo] narration cues: videos/voiceover.json (lay them with round4/scripts/narrate.mjs)"
+echo "[demo] narration cues: videos/voiceover.json (for laying ElevenLabs narration under the video)"
