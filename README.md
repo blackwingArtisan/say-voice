@@ -136,19 +136,33 @@ Say-Voice started on 1 Nov 2026 from a shared starter kit (PayPal Agent Kit), al
 
 ## Architecture
 
-```
-Browser (Next.js 16 / React 19, Tailwind)
-  │  MediaRecorder: microphone audio, uploaded when you stop
-  │  SSE /api/events (live timeline)
-  ▼
-Next.js route handlers (Node)
-  ├─ lib/say      speech, extraction, money, price book, checks, send, reminders, paid status
-  ├─ agents       the reminder agent and its tools
-  ├─ lib/agent    Guard: caps, allowlist, approvals, idempotency, audit
-  ├─ lib/paypal   typed PayPal client: sandbox REST or in-memory mock
-  ├─ lib/ai       Claude structured output and agent loop; daily spend cap
-  ├─ webhooks     verify → ledger → timeline → job paid
-  └─ .data/       local JSON: jobs, ledger, audit log, AI spend
+```mermaid
+flowchart LR
+  subgraph browser["Browser · Next.js 16, React 19, Tailwind"]
+    MIC["MediaRecorder<br/>microphone audio, uploaded on stop"]
+    UI["Jobs and live timeline"]
+  end
+  MIC -->|"audio upload"| API
+  UI --> API
+  API -.->|"SSE /api/events"| UI
+  subgraph server["Next.js route handlers · Node"]
+    API["Route handlers"]
+    SAY["lib/say<br/>speech · extraction · money · price book<br/>checks · send · reminders · paid status"]
+    AGENT["agents · reminder agent and tools"]
+    GUARD["lib/agent · Guard<br/>caps · allowlist · approvals<br/>idempotency · audit"]
+    PAYPAL["lib/paypal<br/>typed sandbox REST client<br/>or in-memory mock"]
+    AI["lib/ai<br/>Claude structured output and agent loop<br/>daily spend cap"]
+    WH["webhooks<br/>verify → ledger → timeline → job paid"]
+  end
+  SAY -->|"audio"| STT[("ElevenLabs Scribe v2<br/>speech to text")]
+  API --> SAY
+  SAY --> AI
+  SAY --> AGENT
+  AGENT --> AI
+  AGENT --> GUARD --> PAYPAL --> PPAPI[("PayPal sandbox API<br/>invoices")]
+  PPAPI -.->|"webhook events"| WH
+  WH --> DATA[(".data/ local JSON<br/>jobs · ledger · audit log · AI spend")]
+  GUARD --> DATA
 ```
 
 ## Run locally

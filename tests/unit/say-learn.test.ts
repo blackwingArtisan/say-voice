@@ -111,8 +111,10 @@ describe("only real items with a usual price reach the book", () => {
     // The sample job as the app sent it before the memo: a description on every line, no item dates.
     const unmarked = await paypal.invoicing.create({ detail: { currency_code: "USD", invoice_date: "2026-11-08" }, invoicer: { business_name: appConfig.tradeName }, primary_recipients: [{ billing_info: { email_address: "x@example.com" } }], items: [{ name: "Heating element", quantity: "1", unit_amount: usd("7.00"), description: "New heating element for the dryer" }, { name: "Late fee", quantity: "1", unit_amount: usd("25.00"), description: "Added 2026-11-08" }] });
     await paypal.invoicing.send(unmarked.id);
-    // The trade's own invoice, with item dates: its igniter counts, its lump of material and its late fee don't.
-    const own = await paypal.invoicing.create({ detail: { currency_code: "USD", invoice_date: "2026-11-07" }, invoicer: { business_name: appConfig.tradeName }, primary_recipients: [{ billing_info: { email_address: "y@example.com" } }], items: [{ name: "Igniter", quantity: "1", unit_amount: usd("44.00"), item_date: "2026-11-07" }, { name: "Material", quantity: "1", unit_amount: usd("200.00"), item_date: "2026-11-07" }, { name: "Late fee", quantity: "1", unit_amount: usd("25.00"), item_date: "2026-11-07" }] });
+    // The trade's own invoice, dated today so it is the newest, with item dates: its igniter counts,
+    // its lump of material and its late fee don't.
+    const today = new Date().toISOString().slice(0, 10);
+    const own = await paypal.invoicing.create({ detail: { currency_code: "USD", invoice_date: today }, invoicer: { business_name: appConfig.tradeName }, primary_recipients: [{ billing_info: { email_address: "y@example.com" } }], items: [{ name: "Igniter", quantity: "1", unit_amount: usd("44.00"), item_date: today }, { name: "Material", quantity: "1", unit_amount: usd("200.00"), item_date: today }, { name: "Late fee", quantity: "1", unit_amount: usd("25.00"), item_date: today }] });
     await paypal.invoicing.send(own.id);
 
     const visitor = `v_${Math.random()}`;
